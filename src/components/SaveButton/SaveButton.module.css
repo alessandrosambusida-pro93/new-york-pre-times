@@ -1,0 +1,19 @@
+.button {
+  /* Tengo il pulsante sopra il link che copre tutta la card. */
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  color: var(--color-text);
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--color-accent);
+}

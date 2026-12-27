@@ -1,0 +1,15 @@
+.grid {
+  display: grid;
+  /* Creo tante colonne quante ne entrano, senza superare lo schermo. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Do a tutte le card della riga la stessa altezza. */
+.item {
+  display: grid;
+  min-width: 0;
+}

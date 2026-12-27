@@ -13,3 +13,7 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Permetto a Netlify di ridurre solo le foto del New York Times.
+[images]
+  remote_images = ["https://static01\\.nyt\\.com/.*"]

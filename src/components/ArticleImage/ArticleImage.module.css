@@ -1,0 +1,31 @@
+.figure {
+  margin: 0;
+}
+
+.credit {
+  margin-top: 0.25rem;
+  color: var(--color-text-soft);
+  font-size: 0.75rem;
+}
+
+/* Fisso le proporzioni per non far saltare la pagina quando arriva la foto. */
+.image,
+.placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--color-placeholder);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: var(--color-text-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}

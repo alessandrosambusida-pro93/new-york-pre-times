@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router';
 import { SECTIONS } from '../../config/sections.js';
+import { selectSavedCount } from '../../features/saved/savedSlice.js';
 import { formatLongDate } from '../../utils/formatDate.js';
 import SearchForm from '../SearchForm/SearchForm.jsx';
 import styles from './Header.module.css';
@@ -14,6 +16,7 @@ const NAV_LINKS = [
 function Header() {
   // Ricordo se il menu del telefono è aperto o chiuso.
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const savedCount = useSelector(selectSavedCount);
 
   function toggleMenu() {
     setIsMenuOpen((wasOpen) => !wasOpen);
@@ -47,7 +50,7 @@ function Header() {
       <p className={styles.date}>{formatLongDate(new Date())}</p>
 
       <Link className={styles.savedLink} to="/salvati" onClick={closeMenu}>
-        Articoli salvati
+        Articoli salvati{savedCount > 0 && ` (${savedCount})`}
       </Link>
 
       <Link className={styles.brand} to="/" onClick={closeMenu}>
