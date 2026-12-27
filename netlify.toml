@@ -1,0 +1,15 @@
+# Indico a Netlify come costruire il sito e quale cartella pubblicare.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Scelgo una versione di Node compatibile con tutte le librerie.
+[build.environment]
+  NODE_VERSION = "24"
+
+# Mando ogni indirizzo a React Router, così posso ricaricare qualsiasi pagina.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
