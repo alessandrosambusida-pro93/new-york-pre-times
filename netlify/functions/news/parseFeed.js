@@ -1,4 +1,5 @@
 import { XMLParser } from 'fast-xml-parser';
+import { readSafeUrl } from '../../../src/utils/readSafeUrl.js';
 
 const LIST_TAGS = ['item', 'media:content'];
 
@@ -17,19 +18,6 @@ const parser = new XMLParser({
 function readText(value) {
   const text = typeof value === 'object' ? value?.['#text'] : value;
   return String(text ?? '').trim();
-}
-
-// Accetto solo indirizzi https del dominio previsto, per sicurezza.
-function readSafeUrl(value, domain) {
-  try {
-    const url = new URL(readText(value));
-    const isAllowed =
-      url.hostname === domain || url.hostname.endsWith(`.${domain}`);
-
-    return url.protocol === 'https:' && isAllowed ? url.href : null;
-  } catch {
-    return null;
-  }
 }
 
 // Converto la data nel formato ISO e ignoro quelle non valide.
@@ -56,7 +44,7 @@ function readImage(item) {
 
 // Trasformo un elemento del feed in un articolo con campi sempre uguali.
 function toArticle(item) {
-  const url = readSafeUrl(item.link, 'nytimes.com');
+  const url = readSafeUrl(readText(item.link), 'nytimes.com');
 
   return {
     // Uso l'indirizzo come id, perché è diverso per ogni articolo.
