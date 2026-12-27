@@ -24,7 +24,7 @@ function HomePage() {
       <PageHeading title={HOME_SECTION.name} isHidden />
 
       <div className={styles.top}>
-        <SectionContent section={home}>
+        <SectionContent section={home} isLead>
           <div className={styles.topNews}>
             {leadArticle && (
               <ArticleCard

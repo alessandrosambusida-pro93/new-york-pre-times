@@ -1,0 +1,53 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.image,
+.line {
+  background: var(--color-placeholder);
+}
+
+.image {
+  aspect-ratio: 3 / 2;
+}
+
+.line {
+  height: 1.25rem;
+}
+
+.shortLine {
+  width: 60%;
+}
+
+.lead .line {
+  height: 2.5rem;
+}
+
+/* Riservo alla notizia principale la stessa larghezza che avrà dopo. */
+@media (min-width: 60rem) {
+  .lead {
+    width: calc((100% - 2rem) * 2 / 3);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Fermo l'animazione per chi ha scelto di ridurre i movimenti. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
