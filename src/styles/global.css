@@ -1,0 +1,64 @@
+/* Raccolgo qui colori e caratteri: se li cambio, si aggiorna tutto il sito. */
+:root {
+  --color-text: #14213d;
+  --color-text-soft: #3a445c;
+  --color-background: #ffffff;
+  --color-accent: #b23c0a;
+  --color-border: #c3cad8;
+  --color-placeholder: #d5dbe7;
+
+  --font-title: Georgia, 'Times New Roman', serif;
+  --font-text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --page-width: 75rem;
+  --page-padding: clamp(1rem, 4vw, 2rem);
+}
+
+/* Includo bordi e spazi interni nella larghezza degli elementi. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-text);
+  line-height: 1.5;
+  /* Mando a capo le parole troppo lunghe per evitare lo scroll orizzontale. */
+  overflow-wrap: break-word;
+}
+
+/* Impedisco alle immagini di superare la larghezza dello schermo. */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+/* Uso lo stesso carattere del sito anche nei pulsanti e nei campi. */
+button,
+input {
+  font: inherit;
+}
+
+/* Rendo sempre visibile l'elemento attivo per chi naviga da tastiera. */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
