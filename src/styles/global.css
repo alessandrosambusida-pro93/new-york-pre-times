@@ -4,11 +4,12 @@
   --color-text-soft: #3a445c;
   --color-background: #ffffff;
   --color-accent: #b23c0a;
+  --color-sun: #d9480f;
   --color-border: #c3cad8;
   --color-placeholder: #d5dbe7;
 
-  --font-title: Georgia, 'Times New Roman', serif;
-  --font-text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: 'Source Serif 4 Variable', Georgia, serif;
+  --font-text: 'Libre Franklin Variable', system-ui, sans-serif;
 
   --page-width: 75rem;
   --page-padding: clamp(1rem, 4vw, 2rem);
