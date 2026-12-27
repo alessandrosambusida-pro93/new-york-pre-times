@@ -8,7 +8,10 @@
 }
 
 .message {
+  min-width: 0;
   margin: 0;
+  /* Spezzo anche una ricerca lunga e senza spazi. */
+  overflow-wrap: anywhere;
 }
 
 .button {

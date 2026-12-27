@@ -1,0 +1,6 @@
+.results {
+  display: grid;
+  /* Impedisco a una parola molto lunga di allargare la pagina. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}

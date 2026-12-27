@@ -1,5 +1,7 @@
 import { useSearchParams } from 'react-router';
 import PageHeading from '../components/PageHeading/PageHeading.jsx';
+import SearchResults from '../components/SearchResults/SearchResults.jsx';
+import StatusMessage from '../components/StatusMessage/StatusMessage.jsx';
 
 // Leggo la ricerca dall'indirizzo, così posso condividerla o ricaricarla.
 function SearchPage() {
@@ -10,9 +12,9 @@ function SearchPage() {
     <>
       <PageHeading title="Ricerca" />
       {query ? (
-        <p>Hai cercato: {query}</p>
+        <SearchResults query={query} />
       ) : (
-        <p>Scrivi una parola nel campo di ricerca.</p>
+        <StatusMessage message="Scrivi una parola nel campo di ricerca." />
       )}
     </>
   );
