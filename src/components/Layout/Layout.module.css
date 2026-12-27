@@ -1,0 +1,34 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  /* Tengo il piè di pagina in basso anche quando c'è poco contenuto. */
+  min-height: 100svh;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.content {
+  flex: 1;
+  padding-bottom: 2rem;
+}
+
+.content:focus {
+  outline: none;
+}
+
+/* Mostro il link solo quando lo raggiungo con il tasto Tab. */
+.skipLink {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  color: var(--color-background);
+  background: var(--color-text);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
