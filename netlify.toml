@@ -17,3 +17,19 @@
 # Permetto a Netlify di ridurre solo le foto del New York Times.
 [images]
   remote_images = ["https://static01\\.nyt\\.com/.*"]
+
+# Proteggo tutte le pagine: carico codice solo dal mio sito e foto solo dal
+# mio sito o dal New York Times, e impedisco di mostrare il sito in un altro.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; img-src 'self' https://static01.nyt.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Conservo a lungo i file di Vite: se cambiano, cambia anche il loro nome.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
